@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="hu" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::title}, ~{::section})}">
+<head>
+	<title>Forex-Account</title>
+</head>
+<body>
+<section>
+	<header class="main">
+		<h1>Számlainformációk</h1>
+	</header>
+	<p>Az Oanda demószámla aktuális adatai.</p>
+	<p th:if="${hiba}" th:text="${hiba}"></p>
+	<div class="table-wrapper" th:if="${adatok}">
+		<table class="alt">
+			<thead>
+			<tr>
+				<th>Adat</th>
+				<th>Érték</th>
+			</tr>
+			</thead>
+			<tbody>
+			<tr th:each="sor : ${adatok}">
+				<td th:text="${sor.key}"></td>
+				<td th:text="${sor.value}"></td>
+			</tr>
+			</tbody>
+		</table>
+	</div>
+</section>
+</body>
+</html>
