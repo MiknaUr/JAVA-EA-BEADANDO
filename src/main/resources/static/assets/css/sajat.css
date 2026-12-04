@@ -16,3 +16,9 @@ input[type="number"]:focus {
 	border-color: #f56a6a;
 	box-shadow: 0 0 0 1px #f56a6a;
 }
+
+.grafikon {
+	height: 22em;
+	margin: 0 0 2em 0;
+	position: relative;
+}

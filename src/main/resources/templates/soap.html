@@ -34,6 +34,17 @@
 	<div th:if="${arfolyamok}">
 		<h2>Árfolyamok</h2>
 		<p th:if="${#lists.isEmpty(arfolyamok)}">A megadott időszakra nincs árfolyamadat.</p>
+		<div th:unless="${#lists.isEmpty(arfolyamok)}">
+			<h3 th:text="${egyseg + ' árfolyama forintban'}"></h3>
+			<div class="grafikon">
+				<canvas id="grafikon"></canvas>
+			</div>
+			<script th:src="@{/assets/js/chart.umd.min.js}"></script>
+			<script th:src="@{/assets/js/arfolyam-grafikon.js}"></script>
+			<script th:inline="javascript">
+				arfolyamGrafikon('grafikon', /*[[${cimkek}]]*/ [], /*[[${ertekek}]]*/ [], /*[[${egyseg}]]*/ '');
+			</script>
+		</div>
 		<div class="table-wrapper" th:unless="${#lists.isEmpty(arfolyamok)}">
 			<table class="alt">
 				<thead>
