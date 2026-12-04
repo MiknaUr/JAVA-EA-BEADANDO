@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="hu" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::title}, ~{::section})}">
+<head>
+	<title>Forex-AktÁr</title>
+</head>
+<body>
+<section>
+	<header class="main">
+		<h1>Aktuális ár</h1>
+	</header>
+	<p>Válassza ki az instrumentumot, és kérdezze le az aktuális piaci árát az Oanda rendszeréből.</p>
+	<p th:if="${hiba}" th:text="${hiba}"></p>
+	<form th:action="@{/forex/aktar}" th:object="${keres}" method="post">
+		<div class="row gtr-uniform">
+			<div class="col-6 col-12-small">
+				<label for="instrumentum">Instrumentum</label>
+				<select th:field="*{instrumentum}" required>
+					<option th:each="i : ${instrumentumok}" th:value="${i}" th:text="${#strings.replace(i, '_', '/')}"></option>
+				</select>
+			</div>
+			<div class="col-12">
+				<input type="submit" value="Lekérdezés" class="primary">
+			</div>
+		</div>
+	</form>
+	<div th:if="${ar}">
+		<h2 th:text="${ar.instrumentum}"></h2>
+		<div class="table-wrapper">
+			<table class="alt">
+				<thead>
+				<tr>
+					<th>Időpont</th>
+					<th>Bid (eladás)</th>
+					<th>Ask (vétel)</th>
+					<th>Spread</th>
+					<th>Kereskedhető</th>
+				</tr>
+				</thead>
+				<tbody>
+				<tr>
+					<td th:text="${ar.idopont}"></td>
+					<td th:text="${ar.bid}"></td>
+					<td th:text="${ar.ask}"></td>
+					<td th:text="${ar.spread}"></td>
+					<td th:text="${ar.kereskedheto} ? 'Igen' : 'Nem'"></td>
+				</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+</section>
+</body>
+</html>
