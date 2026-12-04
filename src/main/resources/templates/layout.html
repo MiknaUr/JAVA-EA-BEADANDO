@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="hu" xmlns:th="http://www.thymeleaf.org" th:fragment="layout(cim, tartalom)">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+	<title th:replace="${cim}">Java alkalmazások beadandó</title>
+	<link rel="stylesheet" th:href="@{/assets/css/main.css}">
+</head>
+<body class="is-preload">
+<div id="wrapper">
+	<div id="main">
+		<div class="inner">
+			<header id="header">
+				<a th:href="@{/}" class="logo"><strong>Java alkalmazások</strong> előadás beadandó</a>
+			</header>
+			<section th:replace="${tartalom}"></section>
+			<hr class="major">
+			<footer id="footer">
+				<p class="copyright">Készítők: Mikna Dávid Ervin (D1F6OL), Soltész-Kéri Gábor János (D0345Y)</p>
+				<p class="copyright">Téma: Editorial, <a href="https://html5up.net/editorial">HTML5 UP</a></p>
+			</footer>
+		</div>
+	</div>
+	<div id="sidebar">
+		<div class="inner">
+			<nav th:replace="~{menu :: menu}"></nav>
+		</div>
+	</div>
+</div>
+<script th:src="@{/assets/js/jquery.min.js}"></script>
+<script th:src="@{/assets/js/browser.min.js}"></script>
+<script th:src="@{/assets/js/breakpoints.min.js}"></script>
+<script th:src="@{/assets/js/util.js}"></script>
+<script th:src="@{/assets/js/main.js}"></script>
+</body>
+</html>

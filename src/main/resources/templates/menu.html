@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="hu" xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav id="menu" th:fragment="menu">
+	<header class="major">
+		<h2>Menü</h2>
+	</header>
+	<ul>
+		<li><a th:href="@{/}">Főoldal</a></li>
+		<li><a th:href="@{/soap}">SOAP</a></li>
+		<li>
+			<span class="opener">Forex</span>
+			<ul>
+				<li><a th:href="@{/forex/account}">Forex-Account</a></li>
+				<li><a th:href="@{/forex/aktar}">Forex-AktÁr</a></li>
+				<li><a th:href="@{/forex/histar}">Forex-HistÁr</a></li>
+				<li><a th:href="@{/forex/nyit}">Forex-Nyit</a></li>
+				<li><a th:href="@{/forex/poz}">Forex-Poz</a></li>
+				<li><a th:href="@{/forex/zar}">Forex-Zár</a></li>
+			</ul>
+		</li>
+		<li><a th:href="@{/teszt}">Teszt</a></li>
+		<li><a th:href="@{/react}">React</a></li>
+	</ul>
+</nav>
+</body>
+</html>
