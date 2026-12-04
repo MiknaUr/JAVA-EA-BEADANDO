@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="hu" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::title}, ~{::section})}">
+<head>
+	<title>SOAP</title>
+</head>
+<body>
+<section>
+	<header class="main">
+		<h1>MNB árfolyamok</h1>
+	</header>
+	<p>Válassza ki a devizát és az időszakot, majd kérdezze le a Magyar Nemzeti Bank hivatalos napi árfolyamait.</p>
+	<p th:if="${hiba}" th:text="${hiba}"></p>
+	<form th:action="@{/soap}" th:object="${keres}" method="post">
+		<div class="row gtr-uniform">
+			<div class="col-4 col-12-small">
+				<label for="deviza">Deviza</label>
+				<select th:field="*{deviza}" required>
+					<option th:each="d : ${devizak}" th:value="${d}" th:text="${d}"></option>
+				</select>
+			</div>
+			<div class="col-4 col-12-small">
+				<label for="kezdoDatum">Kezdő dátum</label>
+				<input type="date" th:field="*{kezdoDatum}" required>
+			</div>
+			<div class="col-4 col-12-small">
+				<label for="vegDatum">Befejező dátum</label>
+				<input type="date" th:field="*{vegDatum}" required>
+			</div>
+			<div class="col-12">
+				<input type="submit" value="Lekérdezés" class="primary">
+			</div>
+		</div>
+	</form>
+	<div th:if="${arfolyamok}">
+		<h2>Árfolyamok</h2>
+		<p th:if="${#lists.isEmpty(arfolyamok)}">A megadott időszakra nincs árfolyamadat.</p>
+		<div class="table-wrapper" th:unless="${#lists.isEmpty(arfolyamok)}">
+			<table class="alt">
+				<thead>
+				<tr>
+					<th>Dátum</th>
+					<th>Egység</th>
+					<th>Árfolyam (Ft)</th>
+				</tr>
+				</thead>
+				<tbody>
+				<tr th:each="a : ${arfolyamok}">
+					<td th:text="${#temporals.format(a.datum, 'yyyy.MM.dd.')}"></td>
+					<td th:text="${a.egyseg + ' ' + keres.deviza}"></td>
+					<td th:text="${#numbers.formatDecimal(a.ertek, 1, 'WHITESPACE', 2, 'COMMA')}"></td>
+				</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+</section>
+</body>
+</html>
