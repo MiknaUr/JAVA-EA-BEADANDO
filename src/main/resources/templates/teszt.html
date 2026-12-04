@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="hu" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::title}, ~{::section})}">
+<head>
+	<title>Teszt</title>
+</head>
+<body>
+<section>
+	<header class="main">
+		<h1>Törtszámológép</h1>
+	</header>
+	<p>Adjon meg két törtet, válassza ki a műveletet, és az eredményt egyszerűsített alakban és tizedes törtként is megkapja.</p>
+	<form th:action="@{/teszt}" th:object="${urlap}" method="post">
+		<div class="row gtr-uniform">
+			<div class="col-3 col-6-small">
+				<label for="szamlalo1">1. tört számlálója</label>
+				<input type="number" th:field="*{szamlalo1}" required>
+			</div>
+			<div class="col-3 col-6-small">
+				<label for="nevezo1">1. tört nevezője</label>
+				<input type="number" th:field="*{nevezo1}" required>
+			</div>
+			<div class="col-3 col-6-small">
+				<label for="szamlalo2">2. tört számlálója</label>
+				<input type="number" th:field="*{szamlalo2}" required>
+			</div>
+			<div class="col-3 col-6-small">
+				<label for="nevezo2">2. tört nevezője</label>
+				<input type="number" th:field="*{nevezo2}" required>
+			</div>
+			<div class="col-6 col-12-small">
+				<label for="muvelet">Művelet</label>
+				<select th:field="*{muvelet}">
+					<option value="osszeadas">Összeadás (+)</option>
+					<option value="kivonas">Kivonás (-)</option>
+					<option value="szorzas">Szorzás (×)</option>
+					<option value="osztas">Osztás (:)</option>
+				</select>
+			</div>
+			<div class="col-12">
+				<input type="submit" value="Számolás" class="primary">
+			</div>
+		</div>
+	</form>
+	<div th:if="${eredmeny}">
+		<h2>Eredmény</h2>
+		<p>
+			<span th:text="${urlap.szamlalo1 + '/' + urlap.nevezo1}"></span>
+			<span th:text="${jel}"></span>
+			<span th:text="${urlap.szamlalo2 + '/' + urlap.nevezo2}"></span>
+			=
+			<strong th:text="${eredmeny}"></strong>
+			<span th:text="${'(' + tizedes + ')'}"></span>
+		</p>
+	</div>
+	<div th:if="${hiba}">
+		<h2>Hiba</h2>
+		<p th:text="${hiba}"></p>
+	</div>
+</section>
+</body>
+</html>
