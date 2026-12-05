@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="hu" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::title}, ~{::section})}">
+<head>
+	<title>Forex-Zár</title>
+</head>
+<body>
+<section>
+	<header class="main">
+		<h1>Pozíció zárása</h1>
+	</header>
+	<p>Adja meg a zárni kívánt pozíció trade azonosítóját, és piaci áron lezárjuk. Az azonosítót a <a th:href="@{/forex/poz}">Forex-Poz</a> menüben találja.</p>
+	<p th:if="${hiba}" th:text="${hiba}"></p>
+	<form th:action="@{/forex/zar}" th:object="${keres}" method="post">
+		<div class="row gtr-uniform">
+			<div class="col-6 col-12-small">
+				<label for="tradeId">Trade azonosító</label>
+				<input type="number" th:field="*{tradeId}" min="1" step="1" placeholder="például 123" required>
+			</div>
+			<div class="col-12">
+				<input type="submit" value="Pozíció zárása" class="primary">
+			</div>
+		</div>
+	</form>
+	<div th:if="${zaroAr}">
+		<h2>A pozíció lezárult</h2>
+		<div class="table-wrapper">
+			<table class="alt">
+				<thead>
+				<tr>
+					<th>Trade azonosító</th>
+					<th>Záró ár</th>
+					<th>Realizált eredmény</th>
+				</tr>
+				</thead>
+				<tbody>
+				<tr>
+					<td th:text="${tradeId}"></td>
+					<td th:text="${zaroAr}"></td>
+					<td th:text="${eredmeny}"></td>
+				</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+</section>
+</body>
+</html>
