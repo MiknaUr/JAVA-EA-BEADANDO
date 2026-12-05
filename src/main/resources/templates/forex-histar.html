@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="hu" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::title}, ~{::section})}">
+<head>
+	<title>Forex-HistÁr</title>
+</head>
+<body>
+<section>
+	<header class="main">
+		<h1>Historikus árak</h1>
+	</header>
+	<p>Válassza ki az instrumentumot és az időköz hosszát (granularity), és megmutatjuk az utolsó 10 időszak nyitó, legmagasabb, legalacsonyabb és záró középárát az Oanda rendszeréből.</p>
+	<p th:if="${hiba}" th:text="${hiba}"></p>
+	<form th:action="@{/forex/histar}" th:object="${keres}" method="post">
+		<div class="row gtr-uniform">
+			<div class="col-6 col-12-small">
+				<label for="instrumentum">Instrumentum</label>
+				<select th:field="*{instrumentum}" required>
+					<option th:each="i : ${instrumentumok}" th:value="${i}" th:text="${#strings.replace(i, '_', '/')}"></option>
+				</select>
+			</div>
+			<div class="col-6 col-12-small">
+				<label for="granularitas">Időköz hossza</label>
+				<select th:field="*{granularitas}" required>
+					<option th:each="g : ${granularitasok}" th:value="${g.key}" th:text="${g.value} + ' (' + ${g.key} + ')'"></option>
+				</select>
+			</div>
+			<div class="col-12">
+				<input type="submit" value="Lekérdezés" class="primary">
+			</div>
+		</div>
+	</form>
+	<div th:if="${arak}">
+		<h2 th:text="${fejlec}"></h2>
+		<div class="table-wrapper">
+			<table class="alt">
+				<thead>
+				<tr>
+					<th>Időpont</th>
+					<th>Nyitó</th>
+					<th>Legmagasabb</th>
+					<th>Legalacsonyabb</th>
+					<th>Záró</th>
+					<th>Lezárt időszak</th>
+				</tr>
+				</thead>
+				<tbody>
+				<tr th:each="ar : ${arak}">
+					<td th:text="${ar.idopont}"></td>
+					<td th:text="${ar.nyito}"></td>
+					<td th:text="${ar.legmagasabb}"></td>
+					<td th:text="${ar.legalacsonyabb}"></td>
+					<td th:text="${ar.zaro}"></td>
+					<td th:text="${ar.lezart} ? 'Igen' : 'Nem'"></td>
+				</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+</section>
+</body>
+</html>
