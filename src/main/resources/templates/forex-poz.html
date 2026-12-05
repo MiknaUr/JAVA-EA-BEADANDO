@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="hu" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::title}, ~{::section})}">
+<head>
+	<title>Forex-Poz</title>
+</head>
+<body>
+<section>
+	<header class="main">
+		<h1>Nyitott pozíciók</h1>
+	</header>
+	<p>Az Oanda demószámlán jelenleg nyitott pozíciók. A pozíciót a <a th:href="@{/forex/zar}">Forex-Zár</a> menüben a trade azonosító megadásával zárhatja le.</p>
+	<p th:if="${hiba}" th:text="${hiba}"></p>
+	<p th:if="${pozicik != null and pozicik.isEmpty()}">Jelenleg nincs nyitott pozíciója. Újat a <a th:href="@{/forex/nyit}">Forex-Nyit</a> menüben nyithat.</p>
+	<div class="table-wrapper" th:if="${pozicik != null and !pozicik.isEmpty()}">
+		<table class="alt">
+			<thead>
+			<tr>
+				<th>Trade azonosító</th>
+				<th>Instrumentum</th>
+				<th>Nyitás időpontja</th>
+				<th>Irány</th>
+				<th>Mennyiség</th>
+				<th>Nyitó ár</th>
+				<th>Nem realizált eredmény</th>
+			</tr>
+			</thead>
+			<tbody>
+			<tr th:each="p : ${pozicik}">
+				<td th:text="${p.tradeId}"></td>
+				<td th:text="${p.instrumentum}"></td>
+				<td th:text="${p.nyitas}"></td>
+				<td th:text="${p.irany}"></td>
+				<td th:text="${p.mennyiseg}"></td>
+				<td th:text="${p.nyitoAr}"></td>
+				<td th:text="${p.nemRealizalt}"></td>
+			</tr>
+			</tbody>
+		</table>
+	</div>
+	<ul class="actions">
+		<li><a th:href="@{/forex/poz}" class="button">Frissítés</a></li>
+		<li><a th:href="@{/forex/nyit}" class="button primary">Új pozíció nyitása</a></li>
+	</ul>
+</section>
+</body>
+</html>

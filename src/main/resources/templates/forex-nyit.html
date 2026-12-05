@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="hu" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::title}, ~{::section})}">
+<head>
+	<title>Forex-Nyit</title>
+</head>
+<body>
+<section>
+	<header class="main">
+		<h1>Pozíció nyitása</h1>
+	</header>
+	<p>Válassza ki az instrumentumot, és adja meg a mennyiséget. Pozitív szám esetén Long (vételi), negatív szám esetén Short (eladási) pozíciót nyitunk piaci áron az Oanda demószámláján.</p>
+	<p th:if="${hiba}" th:text="${hiba}"></p>
+	<form th:action="@{/forex/nyit}" th:object="${keres}" method="post">
+		<div class="row gtr-uniform">
+			<div class="col-6 col-12-small">
+				<label for="instrumentum">Instrumentum</label>
+				<select th:field="*{instrumentum}" required>
+					<option th:each="i : ${instrumentumok}" th:value="${i}" th:text="${#strings.replace(i, '_', '/')}"></option>
+				</select>
+			</div>
+			<div class="col-6 col-12-small">
+				<label for="mennyiseg">Mennyiség (egység)</label>
+				<input type="number" th:field="*{mennyiseg}" step="1" placeholder="például 100 vagy -100" required>
+			</div>
+			<div class="col-12">
+				<input type="submit" value="Pozíció nyitása" class="primary">
+			</div>
+		</div>
+	</form>
+	<div th:if="${pozicio}">
+		<h2>A pozíció megnyílt</h2>
+		<div class="table-wrapper">
+			<table class="alt">
+				<thead>
+				<tr>
+					<th>Trade azonosító</th>
+					<th>Instrumentum</th>
+					<th>Irány</th>
+					<th>Mennyiség</th>
+					<th>Nyitó ár</th>
+				</tr>
+				</thead>
+				<tbody>
+				<tr>
+					<td th:text="${pozicio.tradeId}"></td>
+					<td th:text="${pozicio.instrumentum}"></td>
+					<td th:text="${pozicio.irany}"></td>
+					<td th:text="${pozicio.mennyiseg}"></td>
+					<td th:text="${pozicio.ar}"></td>
+				</tr>
+				</tbody>
+			</table>
+		</div>
+		<p>A pozíciót a <a th:href="@{/forex/poz}">Forex-Poz</a> menüben követheti, és a <a th:href="@{/forex/zar}">Forex-Zár</a> menüben a trade azonosító megadásával zárhatja le.</p>
+	</div>
+</section>
+</body>
+</html>

@@ -5,10 +5,144 @@
 </head>
 <body>
 <section>
-	<header class="main">
-		<h1>Főoldal</h1>
+	<div id="banner">
+		<div class="content">
+			<header>
+				<h1>Árfolyamok, devizák <br>és kereskedés egy helyen</h1>
+				<p>Java alkalmazások előadás beadandó, Spring Boot alapokon</p>
+			</header>
+			<p>Az oldalon lekérdezheti a Magyar Nemzeti Bank hivatalos devizaárfolyamait, grafikonon követheti azok alakulását, és egy Oanda demószámlán ki is próbálhatja a devizakereskedést. Megtekintheti az aktuális és a historikus árakat, pozíciót nyithat és zárhat, a nyitott pozícióit pedig egy táblázatban láthatja.</p>
+			<ul class="actions">
+				<li><a th:href="@{/soap}" class="button big">MNB árfolyamok</a></li>
+				<li><a th:href="@{/forex/aktar}" class="button big primary">Forex kereskedés</a></li>
+			</ul>
+		</div>
+		<span class="image object">
+			<img th:src="@{/images/mnb.jpg}" alt="A Magyar Nemzeti Bank ügyfélszolgálatának bejárata Budapesten">
+		</span>
+	</div>
+
+	<header class="major">
+		<h2>Mit talál az oldalon?</h2>
 	</header>
-	<p>Üdvözöljük a Java alkalmazások előadás beadandó oldalán.</p>
+	<div class="features">
+		<article>
+			<span class="icon solid fa-landmark"></span>
+			<div class="content">
+				<h3>MNB árfolyamok</h3>
+				<p>A Magyar Nemzeti Bank SOAP webszolgáltatásából kérdezzük le a kiválasztott deviza árfolyamait a megadott időszakra, táblázatban és grafikonon.</p>
+			</div>
+		</article>
+		<article>
+			<span class="icon solid fa-chart-line"></span>
+			<div class="content">
+				<h3>Forex kereskedés</h3>
+				<p>Az Oanda demószámláján lekérdezheti a számla adatait, az aktuális és a historikus árakat, és piaci áron nyithat vagy zárhat pozíciókat.</p>
+			</div>
+		</article>
+		<article>
+			<span class="icon solid fa-calculator"></span>
+			<div class="content">
+				<h3>Törtszámológép</h3>
+				<p>A Teszt menüben egy űrlapos törtszámológép végzi el a négy alapműveletet, a működését JUnit és MockMvc tesztek ellenőrzik.</p>
+			</div>
+		</article>
+		<article>
+			<span class="icon solid fa-database"></span>
+			<div class="content">
+				<h3>Adatbázis és React</h3>
+				<p>Egy H2 adatbázisban tárolt táblát REST végpontokon keresztül kezelhet, a React menüben pedig egy Axiost használó kliens jeleníti meg az adatokat.</p>
+			</div>
+		</article>
+	</div>
+
+	<header class="major">
+		<h2>Érdemes tudni</h2>
+	</header>
+	<div class="posts">
+		<article>
+			<a th:href="@{/forex/aktar}" class="image"><img th:src="@{/images/deviza.jpg}" alt="Amerikai dollár és euró bankjegyek" style="height: 14em; object-fit: cover;"></a>
+			<h3>A devizapiac</h3>
+			<p>A devizapiac (angolul foreign exchange, röviden forex) a világ legnagyobb pénzügyi piaca, ahol a különböző országok pénznemeit váltják egymásra. Napi forgalma több ezer milliárd dollár, és hétköznapokon a nap 24 órájában működik, mert a kereskedés Sydney-től Tokión és Londonon át New Yorkig folyamatosan halad.</p>
+			<ul class="actions">
+				<li><a th:href="@{/forex/aktar}" class="button">Aktuális árak</a></li>
+			</ul>
+		</article>
+		<article>
+			<a th:href="@{/forex/histar}" class="image"><img th:src="@{/images/gyertyak.png}" alt="Japán gyertyák egy árfolyamgrafikonon" style="height: 14em; object-fit: cover;"></a>
+			<h3>Gyertyadiagram</h3>
+			<p>A japán gyertya egy időszak négy árát mutatja: a nyitó, a záró, a legmagasabb és a legalacsonyabb árat. A test a nyitó és a záró ár közötti sávot jelöli, a kanócok a szélső értékeket. Ha a záró ár magasabb a nyitónál, a gyertya emelkedést jelez, ellenkező esetben esést.</p>
+			<ul class="actions">
+				<li><a th:href="@{/forex/histar}" class="button">Historikus árak</a></li>
+			</ul>
+		</article>
+		<article>
+			<a th:href="@{/teszt}" class="image"><img th:src="@{/images/duke.png}" alt="Duke, a Java programozási nyelv kabalafigurája" style="height: 14em; object-fit: contain; background: #f5f6f7;"></a>
+			<h3>Java és Spring Boot</h3>
+			<p>A Java 1995 óta az egyik legnépszerűbb programozási nyelv, kabalafigurája Duke. Az alkalmazás Java 25 alatt, Spring Boot keretrendszerrel készült: a weboldalakat Thymeleaf sablonok állítják elő, az adatokat JPA és Hibernate segítségével egy H2 adatbázis tárolja.</p>
+			<ul class="actions">
+				<li><a th:href="@{/teszt}" class="button">Teszt menü</a></li>
+			</ul>
+		</article>
+	</div>
+
+	<header class="major">
+		<h2>Long vagy Short?</h2>
+	</header>
+	<p><span class="image left"><img th:src="@{/images/metatrader.png}" alt="Az EUR/USD napi gyertyadiagramja 2019 őszén" style="width: 18em;"></span>A devizakereskedésben mindig egy devizapárral kereskedünk, például EUR/USD esetén az euró árát látjuk dollárban kifejezve. Long pozíció nyitásakor a párt megvesszük, és akkor nyerünk, ha az ára emelkedik. Short pozíció nyitásakor eladjuk, így az árfolyam csökkenése jelent nyereséget.</p>
+	<p>A Forex-Nyit menüben a mennyiség előjele dönti el az irányt: a pozitív szám Long, a negatív szám Short pozíciót nyit piaci áron. A nyitott pozíciókat a Forex-Poz menüben követheti, és a Forex-Zár menüben a pozíció azonosítójának megadásával zárhatja le. A kereskedés kizárólag demószámlán történik, valódi pénz nem forog kockán.</p>
+	<ul class="actions">
+		<li><a th:href="@{/forex/nyit}" class="button primary">Pozíció nyitása</a></li>
+		<li><a th:href="@{/forex/poz}" class="button">Nyitott pozíciók</a></li>
+	</ul>
+
+	<header class="major">
+		<h2>Források</h2>
+	</header>
+	<p>A képek a Wikimedia Commonsról származnak, és a feltüntetett licencek szerint szabadon felhasználhatók. A szövegek a Wikipédia alábbi szócikkei alapján készültek.</p>
+	<div class="table-wrapper">
+		<table class="alt">
+			<thead>
+				<tr>
+					<th>Kép</th>
+					<th>Szerző</th>
+					<th>Licenc</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td><a href="https://commons.wikimedia.org/wiki/File:Hungarian_National_Bank,_Krisztina_Plaza,_2017_Budapest.jpg">Hungarian National Bank, Krisztina Plaza, 2017 Budapest</a></td>
+					<td>Globetrotter19</td>
+					<td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td>
+				</tr>
+				<tr>
+					<td><a href="https://commons.wikimedia.org/wiki/File:Money-USD-and-Euro_123008-480x360_(4791385491).jpg">Money USD and Euro</a></td>
+					<td>Emilian Robert Vicol</td>
+					<td><a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></td>
+				</tr>
+				<tr>
+					<td><a href="https://commons.wikimedia.org/wiki/File:Candlesticks.png">Candlesticks</a></td>
+					<td>Albert Callisto</td>
+					<td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td>
+				</tr>
+				<tr>
+					<td><a href="https://commons.wikimedia.org/wiki/File:Duke3D.png">Duke3D</a></td>
+					<td>Joe Palrang</td>
+					<td><a href="http://opensource.org/licenses/bsd-license.php">BSD</a></td>
+				</tr>
+				<tr>
+					<td><a href="https://commons.wikimedia.org/wiki/File:Candlestick_Chart_in_MetaTrader_5.png">Candlestick Chart in MetaTrader 5</a></td>
+					<td>Enivid</td>
+					<td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td>
+				</tr>
+				<tr>
+					<td><a href="https://hu.wikipedia.org/wiki/Forex">Wikipédia: Forex</a>, <a href="https://en.wikipedia.org/wiki/Candlestick_chart">Candlestick chart</a>, <a href="https://hu.wikipedia.org/wiki/Java_(programozási_nyelv)">Java (programozási nyelv)</a></td>
+					<td>A Wikipédia szerkesztői</td>
+					<td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
 </section>
 </body>
 </html>
